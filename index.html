@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Life OS Pro — Smart Daily Optimizer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=Playfair+Display:wght@400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f2f0eb;
+    --bg2: #eae7e0;
+    --surface: rgba(255,255,255,0.72);
+    --surface-solid: #ffffff;
+    --border: rgba(0,0,0,0.07);
+    --border-strong: rgba(0,0,0,0.12);
+    --text-primary: #16140f;
+    --text-secondary: #5a5648;
+    --text-muted: #9b9488;
+    --accent: #2d6a4f;
+    --accent-light: #d8f3dc;
+    --accent-mid: #74c69d;
+    --amber: #b5762a;
+    --amber-light: #fef3cd;
+    --red: #c0392b;
+    --red-light: #fde8e8;
+    --blue: #1a5276;
+    --blue-light: #d6eaf8;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.07), 0 2px 6px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.06);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ─── Dark Mode ─── */
+  [data-theme="dark"] {
+    --bg: #111010;
+    --bg2: #181715;
+    --surface: rgba(28,27,24,0.82);
+    --surface-solid: #1e1d1a;
+    --border: rgba(255,255,255,0.07);
+    --border-strong: rgba(255,255,255,0.12);
+    --text-primary: #f0ece3;
+    --text-secondary: #a89f90;
+    --text-muted: #6b6459;
+    --accent: #52b788;
+    --accent-light: rgba(82,183,136,0.12);
+    --accent-mid: #52b788;
+    --amber: #d4a44c;
+    --amber-light: rgba(212,164,76,0.12);
+    --red: #e05c4a;
+    --red-light: rgba(224,92,74,0.12);
+    --blue: #5b9bd5;
+    --blue-light: rgba(91,155,213,0.12);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.4), 0 2px 6px rgba(0,0,0,0.25);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.3);
+  }
+  [data-theme="dark"] body::before {
+    background-image:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(82,183,136,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(212,164,76,0.04) 0%, transparent 55%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.012'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  [data-theme="dark"] .task-input {
+    background: rgba(255,255,255,0.04);
+    color: var(--text-primary);
+  }
+  [data-theme="dark"] .task-input:focus {
+    background: rgba(82,183,136,0.05);
+  }
+  [data-theme="dark"] .type-deep  { background: rgba(124,92,220,0.15); color: #a78bfa; border-color: rgba(167,139,250,0.2); }
+  [data-theme="dark"] .type-light { background: rgba(91,155,213,0.12); color: #7db8e8; border-color: rgba(91,155,213,0.22); }
+  [data-theme="dark"] .type-physical { background: rgba(236,72,153,0.1); color: #f472b6; border-color: rgba(244,114,182,0.2); }
+  [data-theme="dark"] .priority-critical { background: rgba(224,92,74,0.12); color: #e05c4a; border-color: rgba(224,92,74,0.22); }
+  [data-theme="dark"] .priority-high     { background: rgba(212,164,76,0.12); color: #d4a44c; border-color: rgba(212,164,76,0.22); }
+  [data-theme="dark"] .priority-medium   { background: rgba(91,155,213,0.12); color: #5b9bd5; border-color: rgba(91,155,213,0.22); }
+  [data-theme="dark"] .priority-low      { background: rgba(82,183,136,0.12); color: #52b788; border-color: rgba(82,183,136,0.22); }
+  [data-theme="dark"] .energy-drop-alert { background: linear-gradient(135deg, rgba(212,164,76,0.1) 0%, rgba(212,164,76,0.04) 100%); }
+  [data-theme="dark"] .score-ring circle.bg { stroke: rgba(255,255,255,0.1); }
+  [data-theme="dark"] .mode-badge { background: rgba(212,164,76,0.14); }
+
+  /* ─── Theme toggle button ─── */
+  .theme-toggle {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 100;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    transition: all var(--transition);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .theme-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background 0.35s ease, color 0.35s ease;
+  }
+
+  /* ─── Background texture ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(45,106,79,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(181,118,42,0.05) 0%, transparent 55%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── Layout ─── */
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+  }
+
+  /* ─── Header ─── */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeSlideDown 0.6s ease both;
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 100px;
+    padding: 5px 14px 5px 10px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.03em;
+    margin-bottom: 22px;
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-sm);
+  }
+  .header-badge span.dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 7vw, 58px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+  }
+  .header h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .header p.subtitle {
+    font-size: 16px;
+    color: var(--text-secondary);
+    font-weight: 400;
+    max-width: 420px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ─── Date bar ─── */
+  .date-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-sm);
+    animation: fadeSlideDown 0.6s 0.1s ease both;
+  }
+  .date-bar .date-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .date-bar .date-icon {
+    width: 34px; height: 34px;
+    background: var(--accent-light);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .date-bar .date-text {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+  .date-bar .date-text span {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+  .date-bar .time-live {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+  }
+
+  /* ─── Input Card ─── */
+  .input-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 28px 28px 24px;
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 20px;
+    animation: fadeSlideDown 0.6s 0.15s ease both;
+  }
+
+  .field-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .field-label::before {
+    content: '';
+    width: 3px; height: 3px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .task-input {
+    width: 100%;
+    min-height: 90px;
+    background: rgba(0,0,0,0.03);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+  }
+  .task-input::placeholder { color: var(--text-muted); font-weight: 400; }
+  .task-input:focus {
+    border-color: var(--accent);
+    background: rgba(45,106,79,0.03);
+    box-shadow: 0 0 0 3px rgba(45,106,79,0.1);
+  }
+
+  .input-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* ─── Energy Selector ─── */
+  .energy-section {
+    margin-top: 22px;
+  }
+  .energy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .energy-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 10px;
+    background: rgba(0,0,0,0.025);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .energy-btn:hover {
+    background: rgba(0,0,0,0.05);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+  .energy-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    box-shadow: 0 0 0 3px rgba(45,106,79,0.12), var(--shadow-sm);
+    transform: translateY(-2px);
+  }
+  .energy-btn .e-icon { font-size: 24px; line-height: 1; }
+  .energy-btn .e-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .energy-btn.active .e-label { color: var(--accent); }
+  .energy-btn .e-sub {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.3;
+  }
+  .energy-btn.active .e-sub { color: var(--accent); opacity: 0.8; }
+  .energy-btn.active::after {
+    content: '✓';
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    opacity: 0.8;
+  }
+
+  /* ─── CTA Button ─── */
+  .cta-wrap {
+    margin-top: 24px;
+  }
+  .btn-optimize {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--text-primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 17px 28px;
+    font-family: var(--font-body);
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-optimize::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .btn-optimize:hover {
+    background: #2a2820;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(22,20,15,0.28);
+  }
+  .btn-optimize:active { transform: translateY(0); box-shadow: none; }
+  .btn-optimize:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn-icon { font-size: 18px; transition: transform 0.4s ease; }
+  .btn-optimize:hover .btn-icon { transform: rotate(20deg); }
+
+  /* ─── Loading ─── */
+  .loading-overlay {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 48px;
+    animation: fadeIn 0.3s ease;
+  }
+  .loading-overlay.visible { display: flex; }
+  .loader-rings {
+    position: relative;
+    width: 52px; height: 52px;
+  }
+  .loader-rings::before, .loader-rings::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 2.5px solid transparent;
+    animation: spin 1.2s linear infinite;
+  }
+  .loader-rings::before {
+    inset: 0;
+    border-top-color: var(--accent);
+    border-right-color: var(--accent);
+    animation-duration: 1s;
+  }
+  .loader-rings::after {
+    inset: 8px;
+    border-bottom-color: var(--amber);
+    border-left-color: var(--amber);
+    animation-direction: reverse;
+    animation-duration: 0.8s;
+  }
+  .loading-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    animation: loadingText 2s ease-in-out infinite;
+  }
+  .loading-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+  .loading-step {
+    font-size: 12px;
+    color: var(--text-muted);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .loading-step.show { opacity: 1; }
+  .loading-step::before {
+    content: '—';
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ─── Output Section ─── */
+  #output-section {
+    display: none;
+    animation: fadeSlideUp 0.5s ease both;
+  }
+  #output-section.visible { display: block; }
+
+  .output-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .output-header-left h2 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .output-header-left p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .output-header-left p span {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ─── Productivity Score ─── */
+  .score-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px 16px;
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-sm);
+  }
+  .score-ring {
+    position: relative;
+    width: 42px; height: 42px;
+    flex-shrink: 0;
+  }
+  .score-ring svg { transform: rotate(-90deg); }
+  .score-ring circle.bg {
+    fill: none;
+    stroke: var(--border-strong);
+    stroke-width: 3;
+  }
+  .score-ring circle.fill {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 113;
+    stroke-dashoffset: 113;
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+  }
+  .score-ring .score-num {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .score-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .score-label strong {
+    display: block;
+    font-size: 14px;
+    color: var(--text-primary);
+  }
+
+  /* ─── Timeline ─── */
+  .timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 20px;
+    bottom: 20px;
+    width: 1.5px;
+    background: linear-gradient(to bottom, var(--accent-mid), transparent);
+    opacity: 0.3;
+  }
+
+  .task-card {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    animation: cardAppear 0.4s ease both;
+    cursor: default;
+  }
+  .task-card:hover {
+    transform: translateY(-3px) translateX(2px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--border-strong);
+  }
+
+  .card-dot {
+    flex-shrink: 0;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-top: 6px;
+    position: relative;
+    z-index: 1;
+  }
+  .card-dot::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    opacity: 0.25;
+    background: inherit;
+  }
+
+  .card-body { flex: 1; min-width: 0; }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .card-time {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    background: rgba(0,0,0,0.04);
+    padding: 3px 9px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .card-name {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .card-bottom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .priority-pill {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    border: 1px solid transparent;
+  }
+  .priority-critical { background: var(--red-light); color: var(--red); border-color: rgba(192,57,43,0.2); }
+  .priority-high { background: var(--amber-light); color: var(--amber); border-color: rgba(181,118,42,0.2); }
+  .priority-medium { background: var(--blue-light); color: var(--blue); border-color: rgba(26,82,118,0.2); }
+  .priority-low { background: var(--accent-light); color: var(--accent); border-color: rgba(45,106,79,0.2); }
+
+  .card-duration {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .card-duration::before { content: '⏱'; font-size: 11px; }
+
+  /* Break card */
+  .task-card.is-break {
+    background: rgba(0,0,0,0.02);
+    border-style: dashed;
+    opacity: 0.7;
+  }
+  .task-card.is-break:hover { opacity: 1; }
+
+  /* ─── Summary Footer ─── */
+  .summary-footer {
+    margin-top: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    overflow: hidden;
+    animation: fadeSlideUp 0.5s 0.3s ease both;
+  }
+  .stat-block {
+    text-align: center;
+    padding: 12px 8px;
+    position: relative;
+  }
+  .stat-block:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 20%; bottom: 20%;
+    width: 1px;
+    background: var(--border);
+  }
+  .stat-block .stat-val {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-block .stat-key {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  /* ─── Reset button ─── */
+  .btn-reset {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 13px;
+    background: transparent;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition);
+    letter-spacing: 0.01em;
+  }
+  .btn-reset:hover {
+    background: var(--surface-solid);
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ─── Animations ─── */
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  @keyframes loadingText {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  @keyframes cardAppear {
+    from { opacity: 0; transform: translateX(-16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 480px) {
+    .wrapper { padding: 28px 14px 60px; }
+    .input-card { padding: 20px 18px 18px; border-radius: var(--radius-lg); }
+    .energy-grid { gap: 8px; }
+    .energy-btn { padding: 12px 8px; }
+    .energy-btn .e-icon { font-size: 20px; }
+    .energy-btn .e-label { font-size: 12px; }
+    .energy-btn .e-sub { display: none; }
+    .output-header { flex-direction: column; }
+    .score-chip { align-self: flex-start; }
+    .summary-footer { grid-template-columns: repeat(3, 1fr); }
+    .stat-block .stat-val { font-size: 20px; }
+    .timeline::before { left: 20px; }
+    .card-top { flex-direction: column-reverse; }
+    .card-time { align-self: flex-start; }
+  }
+
+  /* ─── Feature 1: Energy Drop Warning ─── */
+  .energy-drop-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    background: linear-gradient(135deg, rgba(181,118,42,0.08) 0%, rgba(181,118,42,0.04) 100%);
+    border: 1px solid rgba(181,118,42,0.22);
+    border-left: 3px solid var(--amber);
+    border-radius: var(--radius-md);
+    padding: 11px 15px;
+    animation: cardAppear 0.4s ease both;
+    cursor: default;
+  }
+  .energy-drop-alert:hover { transform: none; box-shadow: none; }
+  .energy-drop-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  .energy-drop-body { flex: 1; }
+  .energy-drop-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--amber);
+    margin-bottom: 2px;
+    letter-spacing: 0.01em;
+  }
+  .energy-drop-msg {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  /* ─── Feature 2: What-If / Low Energy Mode Button ─── */
+  .whatif-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    animation: fadeSlideUp 0.4s ease both;
+  }
+  .whatif-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .whatif-label::before {
+    content: '';
+    width: 3px; height: 3px;
+    background: var(--text-muted);
+    border-radius: 50%;
+  }
+  .btn-low-energy {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 100px;
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+  }
+  .btn-low-energy:hover {
+    background: var(--amber-light);
+    border-color: rgba(181,118,42,0.35);
+    color: var(--amber);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(181,118,42,0.15);
+  }
+  .btn-low-energy.active {
+    background: var(--amber-light);
+    border-color: rgba(181,118,42,0.4);
+    color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(181,118,42,0.12);
+  }
+  .btn-low-energy .le-icon { font-size: 14px; transition: transform 0.3s ease; }
+  .btn-low-energy:hover .le-icon { transform: scale(1.2); }
+
+  /* Timeline fade-swap animation */
+  .timeline.switching {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .timeline.switching-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s ease 0.05s, transform 0.3s ease 0.05s;
+  }
+
+  /* ─── Feature 3: Task Type Pills ─── */
+  .type-pill {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 9px;
+    border-radius: 100px;
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .type-pill::before { font-size: 10px; }
+  .type-deep {
+    background: rgba(88, 56, 176, 0.08);
+    color: #5838b0;
+    border-color: rgba(88, 56, 176, 0.18);
+  }
+  .type-deep::before { content: '🧠'; }
+  .type-light {
+    background: rgba(26, 82, 118, 0.07);
+    color: #1a5276;
+    border-color: rgba(26,82,118,0.16);
+  }
+  .type-light::before { content: '✉️'; }
+  .type-physical {
+    background: rgba(39, 174, 96, 0.08);
+    color: #1e8449;
+    border-color: rgba(39,174,96,0.18);
+  }
+  .type-physical::before { content: '💪'; }
+
+  /* ─── Print / PDF Export ─── */
+  @media print {
+    .theme-toggle, .whatif-bar, .input-card, .date-bar,
+    .header-badge, .export-row, .btn-reset, .loading-overlay,
+    .completion-bar, .quote-banner { display: none !important; }
+    body { background: #fff !important; }
+    body::before { display: none; }
+    .wrapper { padding: 20px; max-width: 100%; }
+    #output-section { display: block !important; }
+    .task-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+    .timeline::before { display: none; }
+    .summary-footer { box-shadow: none; border: 1px solid #ddd; }
+    .header h1 { font-size: 28px; }
+  }
+
+  /* Subtle scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+
+  /* ─── Motivational Quote Banner ─── */
+  .quote-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 13px 18px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    animation: fadeSlideDown 0.6s 0.05s ease both;
+  }
+  .quote-mark {
+    font-family: var(--font-display);
+    font-size: 36px;
+    line-height: 0.7;
+    color: var(--accent);
+    opacity: 0.45;
+    flex-shrink: 0;
+    margin-top: 4px;
+    user-select: none;
+  }
+  .quote-content {
+    flex: 1;
+  }
+  .quote-text {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin-bottom: 4px;
+  }
+  .quote-author {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ─── Task Completion Checkboxes ─── */
+  .task-card { position: relative; }
+  .task-check {
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--border-strong);
+    background: transparent;
+    cursor: pointer;
+    transition: all var(--transition);
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+    -webkit-tap-highlight-color: transparent;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .task-check:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+  .task-check.checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .task-check.checked::after {
+    content: '';
+    width: 5px; height: 9px;
+    border: 2px solid #fff;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg) translateY(-1px);
+    display: block;
+  }
+  .task-card.done .card-name {
+    text-decoration: line-through;
+    opacity: 0.45;
+  }
+  .task-card.done .card-time,
+  .task-card.done .card-duration { opacity: 0.4; }
+  .task-card.done .priority-pill,
+  .task-card.done .type-pill { opacity: 0.35; }
+  .task-card.done {
+    opacity: 0.7;
+  }
+  .task-card.done .card-dot { opacity: 0.35; }
+  .done-flash {
+    animation: doneFlash 0.35s ease;
+  }
+  @keyframes doneFlash {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(0.97); }
+    100% { transform: scale(1); }
+  }
+
+  /* Completion counter badge */
+  .completion-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 10px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    backdrop-filter: blur(12px);
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    animation: fadeSlideUp 0.4s ease both;
+  }
+  .completion-bar .cb-track {
+    flex: 1;
+    height: 4px;
+    background: var(--border-strong);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .completion-bar .cb-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 100px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+  .completion-bar .cb-count {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* ─── Export Button ─── */
+  .export-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .btn-export {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: transparent;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition);
+    letter-spacing: 0.01em;
+  }
+  .btn-export:hover {
+    background: var(--surface-solid);
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+  }
+  .btn-export .export-icon { font-size: 15px; }
+
+  /* ─── Copy Plan Modal ─── */
+  .export-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.2s ease;
+  }
+  .export-modal {
+    background: var(--surface-solid);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    width: 100%;
+    max-width: 540px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: var(--shadow-lg);
+    animation: fadeSlideUp 0.25s ease;
+  }
+  .export-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .export-modal-header h3 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+  .export-modal-close {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    cursor: pointer;
+    font-size: 16px;
+    color: var(--text-muted);
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--transition);
+  }
+  .export-modal-close:hover { background: var(--bg2); color: var(--text-primary); }
+  .export-modal-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--accent-light);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    border: 1px solid rgba(45,106,79,0.15);
+  }
+  .export-modal textarea {
+    flex: 1;
+    min-height: 260px;
+    background: rgba(0,0,0,0.03);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--text-primary);
+    resize: none;
+    outline: none;
+  }
+  .export-modal textarea:focus { border-color: var(--accent); }
+  .export-modal-actions {
+    display: flex;
+    gap: 10px;
+  }
+  .export-modal-actions button {
+    flex: 1;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    border: 1.5px solid transparent;
+  }
+  .btn-modal-select {
+    background: var(--text-primary);
+    color: #fff;
+    border-color: var(--text-primary) !important;
+  }
+  .btn-modal-select:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-modal-cancel {
+    background: transparent;
+    color: var(--text-secondary);
+    border-color: var(--border-strong) !important;
+  }
+  .btn-modal-cancel:hover { background: var(--bg2); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<!-- Theme toggle -->
+<button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">🌙</button>
+
+<div class="wrapper">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-badge"><span class="dot"></span> Smart Optimizer · v2.0</div>
+    <h1>Life <em>OS</em> Pro</h1>
+    <p class="subtitle">Transform your task list into a science-backed daily schedule, calibrated to your energy.</p>
+  </header>
+
+  <!-- Motivational Quote -->
+  <div class="quote-banner" id="quote-banner">
+    <div class="quote-mark">"</div>
+    <div class="quote-content">
+      <div class="quote-text" id="quote-text">Loading…</div>
+      <div class="quote-author" id="quote-author">—</div>
+    </div>
+  </div>
+
+  <!-- Date bar -->
+  <div class="date-bar">
+    <div class="date-left">
+      <div class="date-icon">📅</div>
+      <div class="date-text">
+        <span id="date-label">Today</span>
+        <span id="date-full">Loading…</span>
+      </div>
+    </div>
+    <div class="time-live" id="time-live">--:--</div>
+  </div>
+
+  <!-- Input card -->
+  <div class="input-card">
+    <div class="field-label">Your tasks for today</div>
+    <textarea
+      class="task-input"
+      id="task-input"
+      placeholder="e.g. Submit project report, Study for exam, Reply to emails, Gym session, Grocery shopping…"
+    ></textarea>
+    <p class="input-hint">✦ Separate tasks with commas &nbsp;·&nbsp; Be specific for better results</p>
+
+    <!-- Energy -->
+    <div class="energy-section">
+      <div class="field-label">Current energy level</div>
+      <div class="energy-grid" id="energy-grid">
+        <button class="energy-btn active" data-energy="high">
+          <span class="e-icon">⚡</span>
+          <span class="e-label">High</span>
+          <span class="e-sub">Peak focus, ready to crush it</span>
+        </button>
+        <button class="energy-btn" data-energy="medium">
+          <span class="e-icon">🌤</span>
+          <span class="e-label">Medium</span>
+          <span class="e-sub">Moderate pace, some breaks</span>
+        </button>
+        <button class="energy-btn" data-energy="low">
+          <span class="e-icon">🌙</span>
+          <span class="e-label">Low</span>
+          <span class="e-sub">Light mode, gentle schedule</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="cta-wrap">
+      <button class="btn-optimize" id="btn-optimize">
+        <span class="btn-icon">✦</span>
+        Optimize My Day
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loader-rings"></div>
+    <div class="loading-steps">
+      <div class="loading-step" id="ls1">Parsing your tasks</div>
+      <div class="loading-step" id="ls2">Scoring priorities</div>
+      <div class="loading-step" id="ls3">Allocating time blocks</div>
+      <div class="loading-step" id="ls4">Inserting smart breaks</div>
+    </div>
+    <p class="loading-text" id="loading-text">Thinking…</p>
+  </div>
+
+  <!-- Output -->
+  <div id="output-section">
+
+    <!-- What If Mode bar -->
+    <div class="whatif-bar">
+      <span class="whatif-label">Switch scenario</span>
+      <button class="btn-low-energy" id="btn-low-energy">
+        <span class="le-icon">🌙</span> Low Energy Mode
+      </button>
+    </div>
+
+    <div class="output-header">
+      <div class="output-header-left">
+        <h2>AI Optimized Plan</h2>
+        <p>For <span id="out-task-count">—</span> tasks · Energy: <span id="out-energy">—</span></p>
+      </div>
+      <div class="score-chip">
+        <div class="score-ring">
+          <svg viewBox="0 0 42 42" width="42" height="42">
+            <circle class="bg" cx="21" cy="21" r="18"/>
+            <circle class="fill" id="score-arc" cx="21" cy="21" r="18"/>
+          </svg>
+          <div class="score-num" id="score-num">—</div>
+        </div>
+        <div class="score-label">
+          <strong id="score-label-title">—</strong>
+          Productivity Score
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+
+    <!-- Completion progress bar -->
+    <div class="completion-bar" id="completion-bar">
+      <span>Progress</span>
+      <div class="cb-track"><div class="cb-fill" id="cb-fill"></div></div>
+      <span class="cb-count" id="cb-count">0 / 0 done</span>
+    </div>
+
+    <div class="summary-footer" id="summary-footer">
+      <div class="stat-block">
+        <div class="stat-val" id="stat-tasks">0</div>
+        <div class="stat-key">Tasks</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-val" id="stat-hours">0h</div>
+        <div class="stat-key">Focused time</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-val" id="stat-breaks">0</div>
+        <div class="stat-key">Breaks</div>
+      </div>
+    </div>
+
+    <button class="btn-reset" id="btn-reset">← Plan a new day</button>
+
+    <div class="export-row">
+      <button class="btn-export" id="btn-export-text">
+        <span class="export-icon">📋</span> Copy Plan
+      </button>
+      <button class="btn-export" id="btn-export-print">
+        <span class="export-icon">🖨</span> Print / Save PDF
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// LIFE OS PRO — SMART OPTIMIZER LOGIC
+// ═══════════════════════════════════════════
+
+// ─── Live clock & date ───
+function updateClock() {
+  const now = new Date();
+  const timeEl = document.getElementById('time-live');
+  const dateEl = document.getElementById('date-full');
+  const labelEl = document.getElementById('date-label');
+
+  timeEl.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+  dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+
+  const day = now.getDay();
+  const isWeekend = day === 0 || day === 6;
+  labelEl.textContent = isWeekend ? 'Weekend' : 'Today';
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// ─── Energy selection ───
+let selectedEnergy = 'high';
+document.querySelectorAll('.energy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.energy-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedEnergy = btn.dataset.energy;
+  });
+});
+
+// ─── Priority scoring ───
+const KEYWORD_SCORES = {
+  // Critical
+  exam: 95, examination: 95, test: 90, deadline: 92, submit: 88, submission: 88, interview: 90,
+  urgent: 92, critical: 93, emergency: 95, presentation: 85, launch: 85, deploy: 82, demo: 80,
+  // High
+  project: 78, report: 75, assignment: 74, meeting: 72, call: 70, review: 68, client: 76,
+  proposal: 73, plan: 65, study: 72, research: 68, budget: 70, analysis: 67,
+  // Medium
+  email: 55, reply: 52, respond: 52, update: 50, check: 48, read: 45, write: 58, edit: 52,
+  document: 55, prepare: 60, organize: 52, schedule: 55, appointment: 58,
+  // Low / Routine
+  gym: 42, exercise: 44, workout: 44, groceries: 35, grocery: 35, shopping: 33, clean: 30,
+  laundry: 28, cook: 32, lunch: 30, dinner: 32, walk: 30, run: 35, meditate: 38,
+  relax: 22, break: 18, nap: 20, personal: 35, misc: 20
+};
+
+function scoreTask(taskName) {
+  const lower = taskName.toLowerCase();
+  let highestScore = 40; // default
+  for (const [kw, score] of Object.entries(KEYWORD_SCORES)) {
+    if (lower.includes(kw) && score > highestScore) highestScore = score;
+  }
+  return highestScore;
+}
+
+function getPriorityMeta(score) {
+  if (score >= 85) return { level: 'Critical', class: 'priority-critical', color: '#c0392b', dot: '#e74c3c' };
+  if (score >= 68) return { level: 'High', class: 'priority-high', color: '#b5762a', dot: '#e67e22' };
+  if (score >= 48) return { level: 'Medium', class: 'priority-medium', color: '#1a5276', dot: '#2980b9' };
+  return { level: 'Low', class: 'priority-low', color: '#2d6a4f', dot: '#27ae60' };
+}
+
+// ─── Feature 3: Task Type Detection ───
+function detectTaskType(taskName) {
+  const lower = taskName.toLowerCase();
+  const deepKeywords = ['study','exam','research','project','analysis','report','write','code','develop','design','plan','prepare','learn','thesis','assignment','proposal','document','draft','build','create','review'];
+  const physicalKeywords = ['gym','exercise','workout','run','walk','jog','yoga','swim','stretch','sport','train','cycling','hike','dance','meditate'];
+  const lightKeywords = ['email','reply','respond','message','check','update','call','meeting','read','browse','schedule','organize','list','review','chat','slack','notify','remind','post','share','submit'];
+
+  for (const kw of physicalKeywords) if (lower.includes(kw)) return { label: 'Physical', cls: 'type-physical' };
+  for (const kw of deepKeywords) if (lower.includes(kw)) return { label: 'Deep Work', cls: 'type-deep' };
+  for (const kw of lightKeywords) if (lower.includes(kw)) return { label: 'Light Work', cls: 'type-light' };
+  return { label: 'Deep Work', cls: 'type-deep' }; // default fallback
+}
+
+// ─── Duration estimation ───
+function estimateDuration(taskName, score, energy) {
+  const lower = taskName.toLowerCase();
+  let base = 45;
+
+  const durationHints = {
+    exam: 120, examination: 120, study: 90, research: 75, report: 90, project: 90,
+    presentation: 75, interview: 60, meeting: 60, review: 45, analysis: 60, write: 60,
+    email: 20, reply: 15, respond: 15, check: 20, update: 25, read: 30, edit: 35,
+    gym: 60, exercise: 50, workout: 55, run: 40, walk: 30, groceries: 45, grocery: 45,
+    shopping: 60, clean: 50, laundry: 40, cook: 45, meditate: 20, nap: 30
+  };
+
+  for (const [kw, dur] of Object.entries(durationHints)) {
+    if (lower.includes(kw)) { base = dur; break; }
+  }
+
+  const energyMod = { high: 1.0, medium: 1.1, low: 1.2 };
+  return Math.round(base * energyMod[energy]);
+}
+
+// ─── Break logic ───
+function generateBreaks(sortedTasks, energy) {
+  const configs = {
+    high: { interval: 2, duration: 10, longBreak: 20, longAfter: 4 },
+    medium: { interval: 2, duration: 15, longBreak: 25, longAfter: 4 },
+    low: { interval: 1, duration: 20, longBreak: 30, longAfter: 3 }
+  };
+  return configs[energy];
+}
+
+// ─── Smart start time ───
+function getSmartStartHour() {
+  const hour = new Date().getHours();
+  if (hour < 7) return 8;
+  if (hour < 22) return Math.max(hour, 8);
+  return 8;
+}
+
+// ─── Format time ───
+function formatTime(totalMinutes) {
+  const h = Math.floor(totalMinutes / 60) % 24;
+  const m = totalMinutes % 60;
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 || 12;
+  return `${h12}:${String(m).padStart(2,'0')} ${ampm}`;
+}
+
+function formatDur(mins) {
+  if (mins < 60) return `${mins}m`;
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return m ? `${h}h ${m}m` : `${h}h`;
+}
+
+// ─── Productivity score ───
+function calcProductivityScore(tasks, energy) {
+  const avgScore = tasks.reduce((s, t) => s + t.score, 0) / tasks.length;
+  const countBonus = Math.min(tasks.length * 3, 20);
+  const energyBonus = { high: 10, medium: 5, low: 0 };
+  const raw = Math.round(avgScore * 0.7 + countBonus + energyBonus[energy]);
+  return Math.min(raw, 99);
+}
+
+function scoreTitle(score) {
+  if (score >= 85) return 'Outstanding';
+  if (score >= 70) return 'Excellent';
+  if (score >= 55) return 'Productive';
+  if (score >= 40) return 'Moderate';
+  return 'Light Day';
+}
+
+// ─── Main optimizer ───
+function optimizeDay(rawInput, energy) {
+  const taskNames = rawInput.split(',')
+    .map(t => t.trim())
+    .filter(t => t.length > 0);
+
+  if (taskNames.length === 0) return null;
+
+  // Score + sort
+  let tasks = taskNames.map(name => ({
+    name,
+    score: scoreTask(name),
+    duration: estimateDuration(name, scoreTask(name), energy),
+    meta: getPriorityMeta(scoreTask(name)),
+    taskType: detectTaskType(name)
+  }));
+  tasks.sort((a, b) => b.score - a.score);
+
+  const breakConfig = generateBreaks(tasks, energy);
+  const schedule = [];
+  let cursor = getSmartStartHour() * 60;
+  let taskCount = 0;
+  let breakCount = 0;
+  let focusedMinutes = 0;
+
+  for (let i = 0; i < tasks.length; i++) {
+    const task = tasks[i];
+    const start = cursor;
+    const end = cursor + task.duration;
+
+    schedule.push({
+      type: 'task',
+      name: task.name,
+      startTime: start,
+      endTime: end,
+      duration: task.duration,
+      priority: task.meta,
+      score: task.score,
+      taskType: task.taskType
+    });
+
+    cursor = end;
+    taskCount++;
+    focusedMinutes += task.duration;
+
+    // Feature 1: Energy drop alert after every 2 real tasks (before any break)
+    const isLast = i === tasks.length - 1;
+    if (!isLast && (i + 1) % 2 === 0) {
+      schedule.push({ type: 'energy-drop' });
+    }
+
+    // Add break?
+    if (!isLast) {
+      const tasksUntilNow = i + 1;
+      const isLongBreak = tasksUntilNow % breakConfig.longAfter === 0;
+      const shouldBreak = tasksUntilNow % breakConfig.interval === 0;
+
+      if (shouldBreak || isLongBreak) {
+        const breakDur = isLongBreak ? breakConfig.longBreak : breakConfig.duration;
+        const breakLabel = isLongBreak ? '☕  Long break — recharge fully' : '🧘  Short break — stretch & breathe';
+        schedule.push({
+          type: 'break',
+          name: breakLabel,
+          startTime: cursor,
+          endTime: cursor + breakDur,
+          duration: breakDur,
+          priority: { level: 'Break', class: 'priority-low', color: '#2d6a4f', dot: '#bdc3c7' }
+        });
+        cursor += breakDur;
+        breakCount++;
+      }
+    }
+  }
+
+  const prodScore = calcProductivityScore(tasks, energy);
+
+  return {
+    schedule,
+    taskCount,
+    breakCount,
+    focusedMinutes,
+    prodScore,
+    energy,
+    taskNameCount: tasks.length
+  };
+}
+
+// ─── Shared state for export ───
+let lastResult = null;
+
+// ─── Render (enhanced) ───
+function renderSchedule(result, isLowMode) {
+  const timeline = document.getElementById('timeline');
+
+  // Animate out if already populated
+  const hasContent = timeline.children.length > 0;
+  if (hasContent) {
+    timeline.classList.add('switching');
+  }
+
+  // Store for export
+  lastResult = result;
+
+  // Reset completion tracking
+  completedTasks = 0;
+  totalCheckableTasks = result.taskCount;
+  updateCompletionBar();
+
+  const doRender = () => {
+    timeline.innerHTML = '';
+    let cardIdx = 0;
+
+    result.schedule.forEach((item) => {
+      // Feature 1: Energy Drop Alert
+      if (item.type === 'energy-drop') {
+        const alert = document.createElement('div');
+        alert.className = 'energy-drop-alert';
+        alert.style.animationDelay = `${cardIdx * 0.07}s`;
+        alert.innerHTML = `
+          <span class="energy-drop-icon">⚠️</span>
+          <div class="energy-drop-body">
+            <div class="energy-drop-title">Focus may drop soon</div>
+            <div class="energy-drop-msg">Consider taking a short break before continuing — even 5 minutes helps.</div>
+          </div>`;
+        timeline.appendChild(alert);
+        cardIdx++;
+        return;
+      }
+
+      const card = document.createElement('div');
+      card.className = 'task-card' + (item.type === 'break' ? ' is-break' : '');
+      card.style.animationDelay = `${cardIdx * 0.07}s`;
+
+      const timeRange = `${formatTime(item.startTime)} – ${formatTime(item.endTime)}`;
+
+      // Feature 3: task type pill
+      const typePill = (item.type === 'task' && item.taskType)
+        ? `<span class="type-pill ${item.taskType.cls}">${item.taskType.label}</span>`
+        : '';
+
+      // Checkbox only on real tasks
+      const checkboxHTML = item.type === 'task'
+        ? `<div class="task-check" role="checkbox" aria-checked="false" tabindex="0"></div>`
+        : `<div style="width:20px;flex-shrink:0"></div>`;
+
+      card.innerHTML = `
+        ${checkboxHTML}
+        <div class="card-dot" style="background:${item.priority.dot}"></div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">${item.name}</div>
+            <div class="card-time">${timeRange}</div>
+          </div>
+          <div class="card-bottom">
+            ${item.type !== 'break' ? `<span class="priority-pill ${item.priority.class}">${item.priority.level}</span>` : ''}
+            ${typePill}
+            <span class="card-duration">${formatDur(item.duration)}</span>
+          </div>
+        </div>`;
+
+      timeline.appendChild(card);
+      cardIdx++;
+    });
+
+    // Animate in
+    timeline.classList.remove('switching');
+    timeline.classList.add('switching-in');
+    setTimeout(() => timeline.classList.remove('switching-in'), 400);
+
+    // Attach checkbox listeners after DOM is ready
+    attachCheckboxListeners();
+  };
+
+  if (hasContent) {
+    setTimeout(doRender, 220);
+  } else {
+    doRender();
+  }
+
+  // Stats
+  document.getElementById('out-task-count').textContent = result.taskNameCount;
+
+  // Feature 2: mode badge
+  const energyLabel = result.energy.charAt(0).toUpperCase() + result.energy.slice(1);
+  const modeHTML = isLowMode
+    ? `${energyLabel} <span class="mode-badge">🌙 Low Energy Mode</span>`
+    : energyLabel;
+  document.getElementById('out-energy').innerHTML = modeHTML;
+
+  document.getElementById('stat-tasks').textContent = result.taskCount;
+  document.getElementById('stat-hours').textContent = formatDur(result.focusedMinutes);
+  document.getElementById('stat-breaks').textContent = result.breakCount;
+
+  // Score ring
+  const circ = 113;
+  const offset = circ - (result.prodScore / 100) * circ;
+  document.getElementById('score-num').textContent = result.prodScore;
+  document.getElementById('score-label-title').textContent = scoreTitle(result.prodScore);
+  document.getElementById('score-arc').style.strokeDashoffset = '113';
+  setTimeout(() => {
+    document.getElementById('score-arc').style.strokeDashoffset = offset;
+  }, hasContent ? 320 : 100);
+}
+
+// ─── Button & flow ───
+let lastInput = '';
+let isLowEnergyMode = false;
+
+document.getElementById('btn-low-energy').addEventListener('click', () => {
+  if (!lastInput) return;
+  const btn = document.getElementById('btn-low-energy');
+  isLowEnergyMode = !isLowEnergyMode;
+
+  if (isLowEnergyMode) {
+    btn.classList.add('active');
+    btn.innerHTML = `<span class="le-icon">🌙</span> Low Energy Mode <span style="font-size:10px;opacity:0.7">● ON</span>`;
+    const result = optimizeDay(lastInput, 'low');
+    if (result) renderSchedule(result);
+  } else {
+    btn.classList.remove('active');
+    btn.innerHTML = `<span class="le-icon">🌙</span> Low Energy Mode`;
+    const result = optimizeDay(lastInput, selectedEnergy);
+    if (result) renderSchedule(result);
+  }
+});
+
+document.getElementById('btn-optimize').addEventListener('click', async () => {
+  const input = document.getElementById('task-input').value.trim();
+  if (!input) {
+    document.getElementById('task-input').focus();
+    document.getElementById('task-input').style.borderColor = '#e74c3c';
+    setTimeout(() => document.getElementById('task-input').style.borderColor = '', 1200);
+    return;
+  }
+
+  lastInput = input;
+  isLowEnergyMode = false;
+  const leBtn = document.getElementById('btn-low-energy');
+  leBtn.classList.remove('active');
+  leBtn.innerHTML = `<span class="le-icon">🌙</span> Low Energy Mode`;
+
+  // Hide output, show loader
+  document.getElementById('output-section').classList.remove('visible');
+  document.getElementById('loading-overlay').classList.add('visible');
+  document.getElementById('btn-optimize').disabled = true;
+
+  const steps = ['ls1','ls2','ls3','ls4'];
+  const msgs = ['Parsing your tasks…','Scoring priorities…','Allocating time blocks…','Inserting smart breaks…'];
+
+  // Animate steps
+  for (let i = 0; i < steps.length; i++) {
+    await delay(320);
+    document.getElementById(steps[i]).classList.add('show');
+    document.getElementById('loading-text').textContent = msgs[i];
+  }
+  await delay(400);
+
+  // Compute
+  const result = optimizeDay(input, selectedEnergy);
+
+  document.getElementById('loading-overlay').classList.remove('visible');
+  document.getElementById('btn-optimize').disabled = false;
+
+  // Clear step states
+  steps.forEach(s => document.getElementById(s).classList.remove('show'));
+
+  if (!result) return;
+
+  renderSchedule(result);
+  document.getElementById('output-section').classList.add('visible');
+  document.getElementById('output-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+document.getElementById('btn-reset').addEventListener('click', () => {
+  document.getElementById('output-section').classList.remove('visible');
+  document.getElementById('task-input').value = '';
+  document.getElementById('task-input').focus();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Reset score arc
+  document.getElementById('score-arc').style.strokeDashoffset = '113';
+  // Reset What-If state
+  lastInput = '';
+  isLowEnergyMode = false;
+  const leBtn = document.getElementById('btn-low-energy');
+  leBtn.classList.remove('active');
+  leBtn.innerHTML = `<span class="le-icon">🌙</span> Low Energy Mode`;
+  // Reset completion
+  lastResult = null;
+  completedTasks = 0;
+  totalCheckableTasks = 0;
+  document.getElementById('cb-fill').style.width = '0%';
+  document.getElementById('cb-count').textContent = '0 / 0 done';
+});
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ═══════════════════════════════════════════
+// FEATURE: MOTIVATIONAL QUOTES
+// ═══════════════════════════════════════════
+const QUOTES = [
+  { text: "The secret of getting ahead is getting started.", author: "Mark Twain" },
+  { text: "Focus is the art of knowing what to ignore.", author: "James Clear" },
+  { text: "You don't have to be great to start, but you have to start to be great.", author: "Zig Ziglar" },
+  { text: "Energy, not time, is the fundamental currency of high performance.", author: "Tony Schwartz" },
+  { text: "Done is better than perfect.", author: "Sheryl Sandberg" },
+  { text: "The key is not to prioritize what's on your schedule, but to schedule your priorities.", author: "Stephen Covey" },
+  { text: "Almost everything will work again if you unplug it for a few minutes.", author: "Anne Lamott" },
+  { text: "A year from now you may wish you had started today.", author: "Karen Lamb" },
+  { text: "Small steps every day compound into extraordinary results over time.", author: "James Clear" },
+  { text: "The most productive people protect their prime time ruthlessly.", author: "Cal Newport" },
+  { text: "Clarity about what matters provides clarity about what does not.", author: "Cal Newport" },
+  { text: "Work expands to fill the time available for its completion.", author: "Parkinson's Law" },
+  { text: "Your future self is watching you right now through memories.", author: "Aubrey de Grey" },
+  { text: "It's not always that we need to do more, but rather that we need to focus on less.", author: "Nathan W. Morris" },
+  { text: "The difference between ordinary and extraordinary is that little extra.", author: "Jimmy Johnson" },
+];
+
+function initQuote() {
+  // Pick based on day so it's consistent per day but changes daily
+  const idx = new Date().getDate() % QUOTES.length;
+  const q = QUOTES[idx];
+  document.getElementById('quote-text').textContent = q.text;
+  document.getElementById('quote-author').textContent = `— ${q.author}`;
+}
+initQuote();
+
+// ═══════════════════════════════════════════
+// FEATURE: DARK MODE TOGGLE
+// ═══════════════════════════════════════════
+const root = document.documentElement;
+let isDark = localStorage.getItem('lifeos-theme') === 'dark';
+
+function applyTheme() {
+  root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  document.getElementById('theme-toggle').textContent = isDark ? '☀️' : '🌙';
+}
+applyTheme();
+
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  isDark = !isDark;
+  localStorage.setItem('lifeos-theme', isDark ? 'dark' : 'light');
+  applyTheme();
+});
+
+// ═══════════════════════════════════════════
+// FEATURE: TASK COMPLETION TRACKING
+// ═══════════════════════════════════════════
+let totalCheckableTasks = 0;
+let completedTasks = 0;
+
+function updateCompletionBar() {
+  const pct = totalCheckableTasks > 0 ? (completedTasks / totalCheckableTasks) * 100 : 0;
+  document.getElementById('cb-fill').style.width = pct + '%';
+  document.getElementById('cb-count').textContent = `${completedTasks} / ${totalCheckableTasks} done`;
+
+  // Celebrate 100%
+  if (completedTasks > 0 && completedTasks === totalCheckableTasks) {
+    document.getElementById('cb-count').textContent = `🎉 All done!`;
+    document.getElementById('cb-fill').style.background = 'var(--accent)';
+  }
+}
+
+function attachCheckboxListeners() {
+  document.querySelectorAll('.task-check').forEach(chk => {
+    chk.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const card = chk.closest('.task-card');
+      const isNowDone = !chk.classList.contains('checked');
+
+      chk.classList.toggle('checked', isNowDone);
+      card.classList.toggle('done', isNowDone);
+      card.classList.add('done-flash');
+      setTimeout(() => card.classList.remove('done-flash'), 350);
+
+      completedTasks += isNowDone ? 1 : -1;
+      updateCompletionBar();
+    });
+  });
+}
+
+// ═══════════════════════════════════════════
+// FEATURE: EXPORT PLAN
+// ═══════════════════════════════════════════
+function buildExportText(result) {
+  const lines = [];
+  const date = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  lines.push('LIFE OS PRO — OPTIMIZED DAILY PLAN');
+  lines.push(`${date} · Energy: ${result.energy.toUpperCase()}`);
+  lines.push('─'.repeat(48));
+  result.schedule.forEach(item => {
+    if (item.type === 'energy-drop') {
+      lines.push('  ⚡ Focus may drop soon — consider a short break');
+      return;
+    }
+    const timeRange = `${formatTime(item.startTime)} – ${formatTime(item.endTime)}`;
+    const icon = item.type === 'break' ? '🧘' : '◆';
+    lines.push(`${icon}  ${timeRange.padEnd(20)} ${item.name}  (${formatDur(item.duration)})`);
+  });
+  lines.push('─'.repeat(48));
+  lines.push(`Tasks: ${result.taskCount}  ·  Focused time: ${formatDur(result.focusedMinutes)}  ·  Breaks: ${result.breakCount}`);
+  lines.push(`Productivity Score: ${result.prodScore}/100`);
+  return lines.join('\n');
+}
+
+// ── Copy Plan: show a modal with selectable text ──
+document.getElementById('btn-export-text').addEventListener('click', () => {
+  if (!lastResult) { alert('Generate a plan first.'); return; }
+
+  const text = buildExportText(lastResult);
+
+  // Build modal
+  const backdrop = document.createElement('div');
+  backdrop.className = 'export-modal-backdrop';
+  backdrop.innerHTML = `
+    <div class="export-modal">
+      <div class="export-modal-header">
+        <h3>Your Optimized Plan</h3>
+        <button class="export-modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="export-modal-hint">
+        ✦ Press <strong>Ctrl+A</strong> then <strong>Ctrl+C</strong> (or long-press on mobile) to copy all text
+      </div>
+      <textarea id="modal-text" readonly spellcheck="false">${text}</textarea>
+      <div class="export-modal-actions">
+        <button class="btn-modal-select" id="modal-select">Select All Text</button>
+        <button class="btn-modal-cancel" id="modal-cancel">Close</button>
+      </div>
+    </div>`;
+  document.body.appendChild(backdrop);
+
+  const ta = backdrop.querySelector('#modal-text');
+  // Auto-select on open
+  setTimeout(() => { ta.focus(); ta.select(); }, 80);
+
+  // Select All button
+  backdrop.querySelector('#modal-select').addEventListener('click', () => {
+    ta.focus();
+    ta.select();
+    // Try clipboard silently
+    try { document.execCommand('copy'); } catch(e) {}
+    const btn = backdrop.querySelector('#modal-select');
+    btn.textContent = '✓ Selected! Now press Ctrl+C';
+    setTimeout(() => { btn.textContent = 'Select All Text'; }, 2500);
+  });
+
+  // Close handlers
+  function closeModal() { document.body.removeChild(backdrop); }
+  backdrop.querySelector('#modal-close').addEventListener('click', closeModal);
+  backdrop.querySelector('#modal-cancel').addEventListener('click', closeModal);
+  backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(); });
+});
+
+// ── Print: open a clean new window and trigger print ──
+document.getElementById('btn-export-print').addEventListener('click', () => {
+  if (!lastResult) { alert('Generate a plan first.'); return; }
+
+  const date = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  const rows = lastResult.schedule.map(item => {
+    if (item.type === 'energy-drop') {
+      return `<tr class="drop-row"><td colspan="4">⚡ Focus may drop soon — consider a short break</td></tr>`;
+    }
+    const timeRange = `${formatTime(item.startTime)} – ${formatTime(item.endTime)}`;
+    const isBreak = item.type === 'break';
+    const tt = (!isBreak && item.taskType) ? item.taskType.label : '';
+    return `<tr class="${isBreak ? 'break-row' : ''}">
+      <td>${timeRange}</td>
+      <td>${item.name}</td>
+      <td>${isBreak ? '' : item.priority.level}</td>
+      <td>${tt}</td>
+      <td>${formatDur(item.duration)}</td>
+    </tr>`;
+  }).join('');
+
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8">
+<title>Life OS Pro — Daily Plan</title>
+<style>
+  body { font-family: -apple-system, 'Segoe UI', sans-serif; margin: 40px; color: #111; background: #fff; }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  .meta { font-size: 13px; color: #666; margin-bottom: 24px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; padding: 8px 12px; border-bottom: 2px solid #111; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+  td { padding: 9px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
+  tr:hover td { background: #f9f9f9; }
+  .break-row td { color: #888; font-style: italic; }
+  .drop-row td { color: #b5762a; font-size: 12px; padding: 6px 12px; background: #fffbf0; }
+  .footer { margin-top: 28px; font-size: 12px; color: #888; border-top: 1px solid #eee; padding-top: 14px; }
+  @media print { body { margin: 20px; } }
+</style></head><body>
+<h1>Life OS Pro — Daily Plan</h1>
+<div class="meta">${date} &nbsp;·&nbsp; Energy: ${lastResult.energy.toUpperCase()} &nbsp;·&nbsp; Score: ${lastResult.prodScore}/100</div>
+<table>
+  <thead><tr><th>Time</th><th>Task</th><th>Priority</th><th>Type</th><th>Duration</th></tr></thead>
+  <tbody>${rows}</tbody>
+</table>
+<div class="footer">
+  Tasks: ${lastResult.taskCount} &nbsp;·&nbsp; Focused time: ${formatDur(lastResult.focusedMinutes)} &nbsp;·&nbsp; Breaks: ${lastResult.breakCount}<br>
+  Generated by <strong>Life OS Pro</strong>
+</div>
+<script>window.onload = function(){ window.print(); }<\/script>
+</body></html>`;
+
+  const w = window.open('', '_blank', 'width=800,height=700');
+  if (w) {
+    w.document.write(html);
+    w.document.close();
+  } else {
+    alert('Pop-up blocked. Please allow pop-ups for this page and try again.');
+  }
+});
+</script>
+</body>
+</html>
